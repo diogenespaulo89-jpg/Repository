@@ -17,7 +17,7 @@ Três maquetes de demonstração para a Bambu Lab A1: residência 1:100, torre 1
 2. Mesas 05 a 11, bico de 0,4 mm e camada de 0,2 mm
 3. Mesas 12 e 13, bico de 0,2 mm e camada de 0,1 mm
 
-O arquivo 3MF não escolhe o bico: selecione-o no Bambu Studio antes de fatiar. Nenhuma peça pede suporte.
+Escolha o bico no Bambu Studio e use "Abrir como projeto", que mantém camada, paredes e enchimento. O programa avisa que o arquivo não é da Bambu Lab: é normal. Nenhuma peça pede suporte. Na mesa 08, ative o brim na avenida.
 
 ## Antes de imprimir tudo
 

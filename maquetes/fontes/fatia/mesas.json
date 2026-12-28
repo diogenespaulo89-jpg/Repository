@@ -1,0 +1,132 @@
+{
+ "mesa_01_bico_0.6_madeira_casa_base": {
+  "tempo": "2h 21m 35s",
+  "g": "167.51",
+  "lh": "0.25",
+  "per": "3",
+  "inf": "20%",
+  "n": 1,
+  "folga": 99,
+  "erro": []
+ },
+ "mesa_02_bico_0.6_madeira_loteamento_base": {
+  "tempo": "2h 14m 45s",
+  "g": "168.00",
+  "lh": "0.25",
+  "per": "3",
+  "inf": "20%",
+  "n": 1,
+  "folga": 99,
+  "erro": []
+ },
+ "mesa_03_bico_0.6_madeira_torre_base": {
+  "tempo": "1h 20m 34s",
+  "g": "89.24",
+  "lh": "0.25",
+  "per": "3",
+  "inf": "20%",
+  "n": 1,
+  "folga": 99,
+  "erro": []
+ },
+ "mesa_04_bico_0.6_verde_loteamento_terreno": {
+  "tempo": "2h 24m 55s",
+  "g": "168.84",
+  "lh": "0.25",
+  "per": "3",
+  "inf": "20%",
+  "n": 1,
+  "folga": 99,
+  "erro": []
+ },
+ "mesa_05_bico_0.4_branco_casa_superior_e_cobertura": {
+  "tempo": "3h 17m 9s",
+  "g": "128.06",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 2,
+  "folga": 6.0,
+  "erro": []
+ },
+ "mesa_06_bico_0.4_branco_casa_terreo_e_torre_embasamento": {
+  "tempo": "2h 54m 33s",
+  "g": "110.86",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 2,
+  "folga": 6.0,
+  "erro": []
+ },
+ "mesa_07_bico_0.4_branco_torre_corpo": {
+  "tempo": "4h 37m 49s",
+  "g": "163.85",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 1,
+  "folga": 99,
+  "erro": []
+ },
+ "mesa_08_bico_0.4_cinza_casa_piso_torre_coberturas_rua_3_avenida": {
+  "tempo": "1h 13m 14s",
+  "g": "40.29",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 5,
+  "folga": 6.0,
+  "erro": []
+ },
+ "mesa_09_bico_0.4_cinza_ruas_1_e_2_torre_calcada": {
+  "tempo": "17m 20s",
+  "g": "10.68",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 3,
+  "folga": 6.0,
+  "erro": []
+ },
+ "mesa_10_bico_0.4_azul_fundos_das_aguas": {
+  "tempo": "4m 1s",
+  "g": "2.35",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 3,
+  "folga": 6.0,
+  "erro": []
+ },
+ "mesa_11_bico_0.4_madeira_pergolado_painel_porta_filete": {
+  "tempo": "29m 8s",
+  "g": "9.28",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 4,
+  "folga": 6.0,
+  "erro": []
+ },
+ "mesa_12_bico_0.2_branco_loteamento_quadras": {
+  "tempo": "4h 23m 51s",
+  "g": "26.63",
+  "lh": "0.1",
+  "per": "3",
+  "inf": "20%",
+  "n": 3,
+  "folga": 7.0,
+  "erro": []
+ },
+ "mesa_13_bico_0.2_branco_e_marrom_placas": {
+  "tempo": "1h 15m 25s",
+  "g": "8.60",
+  "lh": "0.1",
+  "per": "3",
+  "inf": "20%",
+  "n": 3,
+  "folga": 6.0,
+  "erro": []
+ }
+}

@@ -8,8 +8,10 @@ Três maquetes de demonstração para a Bambu Lab A1: residência 1:100, torre 1
 |---|---|
 | `portfolio_lumina_lab.pdf` | PDF executivo para enviar aos clientes |
 | `guia_de_montagem.pdf` | Lista de compras com links, preparo dos materiais, plano de impressão, vistas explodidas, passos e imagem final sugerida |
+| `avaliacao_terceiro_modelo.pdf` | Avaliação do loteamento e três opções para o lugar dele: apartamento 1:50, condomínio 1:300 e prédio em corte 1:100. São estudos, ainda sem STL |
 | `mesas_3mf/` | 13 mesas prontas para o Bambu Studio, com as peças posicionadas e as cores |
 | `casa/`, `torre/`, `loteamento/` | Em `impressao_stl/`, uma peça por arquivo. Em `acrilico_dxf/`, os cortes de 1 mm para o fornecedor |
+| `fontes/` | Arquivos de trabalho usados para gerar os modelos e os PDFs. Não são para imprimir |
 
 ## O que comprar fora
 

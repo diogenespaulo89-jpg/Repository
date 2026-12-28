@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const [,,src,out,w,h]=process.argv;const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+require('path').resolve(src));await p.evaluate(()=>document.fonts.ready);
+const o=await p.evaluate(()=>{const r=[];document.querySelectorAll('.p').forEach((s,i)=>{const R=s.getBoundingClientRect();s.querySelectorAll('h1,h2,h3,p,li,b,span,div,td,th').forEach(e=>{const q=e.getBoundingClientRect();if(q.width&&!e.closest('[data-ok]')&&(q.bottom>R.bottom+1||q.right>R.right+1||q.left<R.left-1))r.push([i+1,e.tagName,e.textContent.trim().slice(0,50),Math.round(q.bottom-R.bottom)])})});return r});
+if(o.length)console.log('ESTOURO',JSON.stringify(o));
+// texto do corpo que encosta no rodape (menos de 8 px)
+const f=await p.evaluate(()=>{const r=[],m=[];document.querySelectorAll('.p').forEach((s,i)=>{const F=s.querySelector('footer');if(!F)return;const t=F.getBoundingClientRect().top;let pior=1e9,tx='';const w=document.createTreeWalker(s,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(!n.data.trim()||F.contains(n))continue;const g=document.createRange();g.selectNodeContents(n);for(const q of g.getClientRects())if(q.width&&t-q.bottom<pior){pior=t-q.bottom;tx=n.data.trim().slice(0,50)}}m.push((i+1)+':'+Math.round(pior));if(pior<8)r.push([i+1,Math.round(pior),tx])});return{r,m}});
+if(f.r.length)console.log('RODAPE',JSON.stringify(f.r));if(process.env.FOLGAS)console.log('folga ate o rodape, px:',f.m.join(' '));
+await p.pdf({path:out,width:w,height:h,printBackground:true,preferCSSPageSize:true});await b.close();console.log('ok',out,(fs.statSync(out).size/1e6).toFixed(2)+' MB')})()

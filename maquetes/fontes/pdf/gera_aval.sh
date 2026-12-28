@@ -1,0 +1,1 @@
+cd __PASTA__/pdf && python3 cor_op.py && python3 aval.py && node pdf.js aval.html aval.pdf 1600px 900px && python3 aparar.py aval.pdf 1600 900 'Avaliação do terceiro modelo · Lumina Lab' && rm -f pv/a-*.png && pdftoppm -r ${1:-60} -png aval.pdf pv/a

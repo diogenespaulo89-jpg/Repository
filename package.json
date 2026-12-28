@@ -1,0 +1,13 @@
+{
+  "name": "mega-sena-projecao",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.21" },
+  "scripts": {
+    "atualizar": "NODE_USE_ENV_PROXY=1 node scripts/atualizar-dados.mjs",
+    "simular": "node scripts/simular.mjs",
+    "conferir": "node scripts/conferir.mjs",
+    "test": "node --test"
+  }
+}

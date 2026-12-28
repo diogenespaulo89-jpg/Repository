@@ -7,9 +7,15 @@ Três maquetes de demonstração para a Bambu Lab A1: residência 1:100, torre 1
 | Pasta ou arquivo | Conteúdo |
 |---|---|
 | `portfolio_lumina_lab.pdf` | PDF executivo para enviar aos clientes |
-| `guia_de_montagem.pdf` | Lista de compras, plano de impressão, vistas explodidas, passos e imagem final sugerida |
+| `guia_de_montagem.pdf` | Lista de compras com links, preparo dos materiais, plano de impressão, vistas explodidas, passos e imagem final sugerida |
 | `mesas_3mf/` | 13 mesas prontas para o Bambu Studio, com as peças posicionadas e as cores |
 | `casa/`, `torre/`, `loteamento/` | Em `impressao_stl/`, uma peça por arquivo. Em `acrilico_dxf/`, os cortes de 1 mm para o fornecedor |
+
+## O que comprar fora
+
+Árvores, arbustos, grama, pessoas, carro, película e colas estão na página 3 do guia, com link, código QR e o preço visto em 28/12/2026. A página 4 mostra as peças em tamanho real, para conferir o que chegar.
+
+Peça primeiro o acrílico e as pessoas da torre, que demoram mais.
 
 ## Ordem de impressão
 

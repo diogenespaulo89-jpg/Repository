@@ -1,0 +1,172 @@
+{
+ "mesa_01_bico_0.6_madeira_casa_base": {
+  "tempo": "2h 21m 35s",
+  "g": "167.51",
+  "lh": "0.25",
+  "per": "3",
+  "inf": "20%",
+  "n": 1,
+  "folga": 99,
+  "erro": []
+ },
+ "mesa_02_bico_0.6_madeira_condominio_base": {
+  "tempo": "2h 18m 30s",
+  "g": "161.61",
+  "lh": "0.25",
+  "per": "3",
+  "inf": "20%",
+  "n": 1,
+  "folga": 99,
+  "erro": []
+ },
+ "mesa_03_bico_0.6_madeira_torre_base": {
+  "tempo": "1h 20m 34s",
+  "g": "89.24",
+  "lh": "0.25",
+  "per": "3",
+  "inf": "20%",
+  "n": 1,
+  "folga": 99,
+  "erro": []
+ },
+ "mesa_04_bico_0.4_quatro_cores_condominio_terreno": {
+  "tempo": "4h 1m 23s",
+  "g": "149.51",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 1,
+  "folga": 99,
+  "erro": []
+ },
+ "mesa_05_bico_0.4_branco_casa_superior_e_cobertura": {
+  "tempo": "3h 17m 9s",
+  "g": "128.06",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 2,
+  "folga": 6.0,
+  "erro": []
+ },
+ "mesa_06_bico_0.4_branco_casa_terreo_e_torre_embasamento": {
+  "tempo": "2h 54m 33s",
+  "g": "110.86",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 2,
+  "folga": 6.0,
+  "erro": []
+ },
+ "mesa_07_bico_0.4_branco_torre_corpo": {
+  "tempo": "4h 37m 51s",
+  "g": "163.85",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 1,
+  "folga": 99,
+  "erro": []
+ },
+ "mesa_08_bico_0.4_branco_condominio_casas_e_clube": {
+  "tempo": "1h 9m 40s",
+  "g": "22.45",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 18,
+  "folga": 6.0,
+  "erro": []
+ },
+ "mesa_09_bico_0.4_cinza_casa_piso": {
+  "tempo": "50m 0s",
+  "g": "25.08",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 1,
+  "folga": 99,
+  "erro": []
+ },
+ "mesa_10_bico_0.4_cinza_torre_e_condominio": {
+  "tempo": "41m 16s",
+  "g": "20.41",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 7,
+  "folga": 6.0,
+  "erro": []
+ },
+ "mesa_11_bico_0.4_azul_fundos_das_aguas": {
+  "tempo": "3m 10s",
+  "g": "1.84",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 2,
+  "folga": 6.0,
+  "erro": []
+ },
+ "mesa_12_bico_0.4_tres_cores_condominio_quadra": {
+  "tempo": "6m 46s",
+  "g": "4.03",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 1,
+  "folga": 99,
+  "erro": []
+ },
+ "mesa_13_bico_0.4_madeira_detalhes_dos_tres_modelos": {
+  "tempo": "40m 58s",
+  "g": "13.58",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 12,
+  "folga": 6.0,
+  "erro": []
+ },
+ "mesa_14_bico_0.4_madeira_e_branco_condominio_casas_1_e_5": {
+  "tempo": "20m 19s",
+  "g": "4.40",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 2,
+  "folga": 6.0,
+  "erro": []
+ },
+ "mesa_15_bico_0.4_grafite_condominio_telhado_e_miolos": {
+  "tempo": "46m 1s",
+  "g": "11.71",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 7,
+  "folga": 6.0,
+  "erro": []
+ },
+ "mesa_16_bico_0.4_terracota_condominio_telhado_casa_4": {
+  "tempo": "7m 26s",
+  "g": "3.71",
+  "lh": "0.2",
+  "per": "3",
+  "inf": "20%",
+  "n": 1,
+  "folga": 99,
+  "erro": []
+ },
+ "mesa_17_bico_0.2_branco_e_marrom_placas": {
+  "tempo": "1h 15m 24s",
+  "g": "8.60",
+  "lh": "0.1",
+  "per": "3",
+  "inf": "20%",
+  "n": 3,
+  "folga": 6.0,
+  "erro": []
+ }
+}

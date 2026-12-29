@@ -1,1 +1,0 @@
-cd __PASTA__/pdf && P=../render && python3 conteudo.py && $P/venv/bin/python manual.py $P/final_src/built.json $P/final_src/project $P/dgf $P/final 2>&1 | tail -6 && node pdf.js manual.html manual.pdf 794px 1123px && python3 aparar.py manual.pdf 794 1123 "Guia de montagem · Maquetes Lumina Lab" 1,8,13,18 2>/dev/null; pdfinfo manual.pdf | grep -E "Pages|Page size"

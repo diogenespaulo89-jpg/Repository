@@ -1,0 +1,1241 @@
+{
+ "cond_base": {
+  "tempo": "2h 18m 30s",
+  "g": 161.61,
+  "cor": "#8a674c",
+  "camada": "0.25",
+  "aviso": [],
+  "ponte": [
+   [
+    257.7,
+    "Bridge infill",
+    6.25,
+    -14.3,
+    7.3
+   ],
+   [
+    256.5,
+    "Bridge infill",
+    6.25,
+    -0.3,
+    7.2
+   ],
+   [
+    256.4,
+    "Bridge infill",
+    6.25,
+    -13.4,
+    7.4
+   ],
+   [
+    255.4,
+    "Bridge infill",
+    6.25,
+    15.1,
+    8.4
+   ],
+   [
+    255.4,
+    "Bridge infill",
+    6.25,
+    14.6,
+    7.9
+   ],
+   [
+    255.4,
+    "Bridge infill",
+    6.25,
+    1.5,
+    8.2
+   ]
+  ],
+  "s": 2.3
+ },
+ "cond_terreno": {
+  "tempo": "3h 5m 0s",
+  "g": 110.32,
+  "cor": "#4f9db8",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [
+   [
+    92.5,
+    "Bridge infill",
+    2.0,
+    67.3,
+    -21.0
+   ],
+   [
+    92.3,
+    "Bridge infill",
+    2.0,
+    67.1,
+    -21.4
+   ],
+   [
+    86.6,
+    "Bridge infill",
+    2.0,
+    65.9,
+    -19.0
+   ],
+   [
+    81.8,
+    "Bridge infill",
+    2.0,
+    69.8,
+    -18.4
+   ],
+   [
+    81.8,
+    "Bridge infill",
+    2.0,
+    69.5,
+    -18.8
+   ],
+   [
+    81.8,
+    "Bridge infill",
+    2.0,
+    69.2,
+    -19.1
+   ]
+  ],
+  "s": 10.1
+ },
+ "cond_quadra": {
+  "tempo": "6m 23s",
+  "g": 3.87,
+  "cor": "#4f9db8",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [
+   [
+    26.1,
+    "Bridge infill",
+    1.2,
+    1.8,
+    -13.3
+   ],
+   [
+    26.1,
+    "Bridge infill",
+    1.2,
+    1.7,
+    9.6
+   ],
+   [
+    26.1,
+    "Bridge infill",
+    1.2,
+    1.7,
+    2.0
+   ],
+   [
+    26.1,
+    "Bridge infill",
+    1.2,
+    1.7,
+    -5.7
+   ],
+   [
+    26.1,
+    "Bridge infill",
+    1.2,
+    1.4,
+    10.0
+   ],
+   [
+    26.1,
+    "Bridge infill",
+    1.2,
+    1.4,
+    2.3
+   ]
+  ],
+  "s": 0.8
+ },
+ "cond_trave": {
+  "tempo": "27s",
+  "g": 0.04,
+  "cor": "#f2eee6",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [],
+  "s": 0.1
+ },
+ "cond_casa1_terreo": {
+  "tempo": "10m 54s",
+  "g": 4.03,
+  "cor": "#f2eee6",
+  "camada": "0.2",
+  "aviso": [
+   "print warning: Detected print stability issues:",
+   "cond_casa1_terreo.stl",
+   "Long bridging extrusions",
+   "Consider enabling supports."
+  ],
+  "ponte": [
+   [
+    32.3,
+    "Bridge infill",
+    0.6,
+    -18.6,
+    -0.1
+   ],
+   [
+    32.1,
+    "Bridge infill",
+    0.6,
+    -16.8,
+    0.0
+   ],
+   [
+    32.1,
+    "Bridge infill",
+    0.6,
+    -17.2,
+    0.0
+   ],
+   [
+    32.1,
+    "Bridge infill",
+    0.6,
+    -17.7,
+    0.0
+   ],
+   [
+    32.1,
+    "Bridge infill",
+    0.6,
+    -18.1,
+    0.0
+   ],
+   [
+    7.9,
+    "Bridge infill",
+    0.6,
+    15.8,
+    -12.3
+   ]
+  ],
+  "s": 1.1
+ },
+ "cond_casa5_terreo": {
+  "tempo": "11m 4s",
+  "g": 4.03,
+  "cor": "#f2eee6",
+  "camada": "0.2",
+  "aviso": [
+   "print warning: Detected print stability issues:",
+   "cond_casa5_terreo.stl",
+   "Long bridging extrusions",
+   "Consider enabling supports."
+  ],
+  "ponte": [
+   [
+    32.3,
+    "Bridge infill",
+    0.6,
+    -18.6,
+    0.1
+   ],
+   [
+    32.1,
+    "Bridge infill",
+    0.6,
+    -16.8,
+    0.0
+   ],
+   [
+    32.1,
+    "Bridge infill",
+    0.6,
+    -17.2,
+    0.0
+   ],
+   [
+    32.1,
+    "Bridge infill",
+    0.6,
+    -17.7,
+    0.0
+   ],
+   [
+    32.1,
+    "Bridge infill",
+    0.6,
+    -18.1,
+    0.0
+   ],
+   [
+    7.9,
+    "Bridge infill",
+    0.6,
+    15.8,
+    12.1
+   ]
+  ],
+  "s": 1.0
+ },
+ "cond_miolo_moderna": {
+  "tempo": "6m 25s",
+  "g": 2.81,
+  "cor": "#4b5054",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [
+   [
+    29.3,
+    "Bridge infill",
+    7.8,
+    3.5,
+    0.0
+   ],
+   [
+    29.3,
+    "Bridge infill",
+    7.8,
+    2.9,
+    0.0
+   ],
+   [
+    29.3,
+    "Bridge infill",
+    7.8,
+    2.2,
+    0.0
+   ],
+   [
+    29.3,
+    "Bridge infill",
+    7.8,
+    1.6,
+    0.0
+   ],
+   [
+    29.3,
+    "Bridge infill",
+    7.8,
+    1.0,
+    0.0
+   ],
+   [
+    29.3,
+    "Bridge infill",
+    7.8,
+    0.3,
+    0.0
+   ]
+  ],
+  "s": 0.3
+ },
+ "cond_casa1_superior": {
+  "tempo": "11m 46s",
+  "g": 2.28,
+  "cor": "#8a674c",
+  "camada": "0.2",
+  "aviso": [
+   "print warning: Detected print stability issues:",
+   "cond_casa1_superior.stl",
+   "Long bridging extrusions",
+   "Consider enabling supports."
+  ],
+  "ponte": [
+   [
+    24.4,
+    "Bridge infill",
+    9.8,
+    0.1,
+    -15.9
+   ],
+   [
+    24.4,
+    "Bridge infill",
+    9.8,
+    -0.1,
+    15.9
+   ],
+   [
+    24.2,
+    "Bridge infill",
+    9.8,
+    0.0,
+    15.4
+   ],
+   [
+    24.2,
+    "Bridge infill",
+    9.8,
+    0.0,
+    15.0
+   ],
+   [
+    24.2,
+    "Bridge infill",
+    9.8,
+    0.0,
+    14.5
+   ],
+   [
+    24.2,
+    "Bridge infill",
+    9.8,
+    0.0,
+    14.1
+   ]
+  ],
+  "s": 2.2
+ },
+ "cond_casa5_superior": {
+  "tempo": "11m 49s",
+  "g": 2.28,
+  "cor": "#8a674c",
+  "camada": "0.2",
+  "aviso": [
+   "print warning: Detected print stability issues:",
+   "cond_casa5_superior.stl",
+   "Long bridging extrusions",
+   "Consider enabling supports."
+  ],
+  "ponte": [
+   [
+    24.4,
+    "Bridge infill",
+    9.8,
+    0.1,
+    -15.9
+   ],
+   [
+    24.4,
+    "Bridge infill",
+    9.8,
+    -0.1,
+    15.9
+   ],
+   [
+    24.2,
+    "Bridge infill",
+    9.8,
+    0.0,
+    15.4
+   ],
+   [
+    24.2,
+    "Bridge infill",
+    9.8,
+    0.0,
+    15.0
+   ],
+   [
+    24.2,
+    "Bridge infill",
+    9.8,
+    0.0,
+    14.5
+   ],
+   [
+    24.2,
+    "Bridge infill",
+    9.8,
+    0.0,
+    14.1
+   ]
+  ],
+  "s": 2.2
+ },
+ "cond_casa2_corpo": {
+  "tempo": "17m 25s",
+  "g": 3.19,
+  "cor": "#f2eee6",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [
+   [
+    10.4,
+    "Bridge infill",
+    8.6,
+    9.3,
+    -11.5
+   ],
+   [
+    10.4,
+    "Bridge infill",
+    8.6,
+    -11.3,
+    -11.5
+   ],
+   [
+    10.2,
+    "Bridge infill",
+    8.6,
+    8.9,
+    -11.4
+   ],
+   [
+    10.2,
+    "Bridge infill",
+    8.6,
+    8.4,
+    -11.4
+   ],
+   [
+    10.2,
+    "Bridge infill",
+    8.6,
+    8.0,
+    -11.4
+   ],
+   [
+    10.2,
+    "Bridge infill",
+    8.6,
+    7.5,
+    -11.4
+   ]
+  ],
+  "s": 1.0
+ },
+ "cond_casa2_telhado": {
+  "tempo": "32m 56s",
+  "g": 2.91,
+  "cor": "#4b5054",
+  "camada": "0.2",
+  "aviso": [
+   "print warning: Detected print stability issues:",
+   "cond_casa2_telhado.stl",
+   "Low bed adhesion",
+   "Consider enabling supports.",
+   "Also consider enabling brim."
+  ],
+  "ponte": [],
+  "s": 1.1
+ },
+ "cond_casa3_terreo": {
+  "tempo": "11m 44s",
+  "g": 3.5,
+  "cor": "#f2eee6",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [
+   [
+    4.6,
+    "Bridge infill",
+    1.2,
+    11.7,
+    -6.9
+   ],
+   [
+    4.6,
+    "Bridge infill",
+    1.2,
+    -12.3,
+    -6.9
+   ],
+   [
+    4.5,
+    "Bridge infill",
+    1.2,
+    12.2,
+    -6.9
+   ],
+   [
+    4.5,
+    "Bridge infill",
+    1.2,
+    11.8,
+    -16.0
+   ],
+   [
+    4.5,
+    "Bridge infill",
+    1.2,
+    11.7,
+    -15.0
+   ],
+   [
+    4.5,
+    "Bridge infill",
+    1.2,
+    11.7,
+    -15.5
+   ]
+  ],
+  "s": 1.5
+ },
+ "cond_miolo_em_l": {
+  "tempo": "5m 43s",
+  "g": 1.9,
+  "cor": "#4b5054",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [
+   [
+    20.1,
+    "Bridge infill",
+    7.8,
+    5.1,
+    0.0
+   ],
+   [
+    20.1,
+    "Bridge infill",
+    7.8,
+    4.5,
+    0.0
+   ],
+   [
+    20.1,
+    "Bridge infill",
+    7.8,
+    3.8,
+    0.0
+   ],
+   [
+    20.1,
+    "Bridge infill",
+    7.8,
+    3.2,
+    0.0
+   ],
+   [
+    20.1,
+    "Bridge infill",
+    7.8,
+    2.6,
+    0.0
+   ],
+   [
+    20.1,
+    "Bridge infill",
+    7.8,
+    1.9,
+    0.0
+   ]
+  ],
+  "s": 0.2
+ },
+ "cond_casa3_superior": {
+  "tempo": "9m 2s",
+  "g": 1.84,
+  "cor": "#bdb8ae",
+  "camada": "0.2",
+  "aviso": [
+   "print warning: Detected print stability issues:",
+   "cond_casa3_superior.stl",
+   "Long bridging extrusions",
+   "Consider enabling supports."
+  ],
+  "ponte": [
+   [
+    17.9,
+    "Bridge infill",
+    9.8,
+    14.4,
+    -0.1
+   ],
+   [
+    17.9,
+    "Bridge infill",
+    9.8,
+    -14.4,
+    -0.1
+   ],
+   [
+    17.7,
+    "Bridge infill",
+    9.8,
+    13.9,
+    0.0
+   ],
+   [
+    17.7,
+    "Bridge infill",
+    9.8,
+    13.5,
+    0.0
+   ],
+   [
+    17.7,
+    "Bridge infill",
+    9.8,
+    13.0,
+    0.0
+   ],
+   [
+    17.7,
+    "Bridge infill",
+    9.8,
+    12.5,
+    0.0
+   ]
+  ],
+  "s": 1.0
+ },
+ "cond_pergolado": {
+  "tempo": "3m 54s",
+  "g": 0.41,
+  "cor": "#8a674c",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [],
+  "s": 1.0
+ },
+ "cond_casa4_corpo": {
+  "tempo": "14m 2s",
+  "g": 2.27,
+  "cor": "#f2eee6",
+  "camada": "0.2",
+  "aviso": [
+   "print warning: Detected print stability issues:",
+   "cond_casa4_corpo.stl",
+   "Low bed adhesion",
+   "Consider enabling supports.",
+   "Also consider enabling brim."
+  ],
+  "ponte": [
+   [
+    16.3,
+    "Bridge infill",
+    9.2,
+    17.6,
+    -6.6
+   ],
+   [
+    16.1,
+    "Bridge infill",
+    9.2,
+    17.1,
+    -6.5
+   ],
+   [
+    16.1,
+    "Bridge infill",
+    9.2,
+    16.6,
+    -6.5
+   ],
+   [
+    15.5,
+    "Bridge infill",
+    9.2,
+    15.3,
+    -6.0
+   ],
+   [
+    15.4,
+    "Bridge infill",
+    9.2,
+    16.2,
+    -6.2
+   ],
+   [
+    15.2,
+    "Bridge infill",
+    9.2,
+    15.7,
+    -6.0
+   ]
+  ],
+  "s": 0.9
+ },
+ "cond_casa4_telhado": {
+  "tempo": "7m 27s",
+  "g": 3.71,
+  "cor": "#b8694a",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [
+   [
+    10.9,
+    "Bridge infill",
+    8.2,
+    0.0,
+    0.2
+   ],
+   [
+    10.9,
+    "Bridge infill",
+    8.2,
+    0.0,
+    -0.3
+   ],
+   [
+    10.6,
+    "Bridge infill",
+    8.2,
+    0.1,
+    0.7
+   ],
+   [
+    10.5,
+    "Bridge infill",
+    8.2,
+    -0.2,
+    -0.7
+   ],
+   [
+    9.0,
+    "Bridge infill",
+    8.2,
+    0.9,
+    0.9
+   ],
+   [
+    8.7,
+    "Bridge infill",
+    8.2,
+    -1.1,
+    -1.0
+   ]
+  ],
+  "s": 0.4
+ },
+ "cond_portao": {
+  "tempo": "38s",
+  "g": 0.08,
+  "cor": "#8a674c",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [],
+  "s": 0.2
+ },
+ "cond_salao": {
+  "tempo": "11m 38s",
+  "g": 3.07,
+  "cor": "#f2eee6",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [
+   [
+    4.4,
+    "Overhang perimeter",
+    9.8,
+    0.0,
+    8.8
+   ],
+   [
+    4.4,
+    "Overhang perimeter",
+    9.8,
+    0.0,
+    8.3
+   ],
+   [
+    4.4,
+    "Overhang perimeter",
+    9.8,
+    0.0,
+    7.8
+   ],
+   [
+    3.2,
+    "Overhang perimeter",
+    10.4,
+    -22.8,
+    3.2
+   ],
+   [
+    3.2,
+    "Overhang perimeter",
+    10.4,
+    -22.8,
+    -1.2
+   ],
+   [
+    3.2,
+    "Overhang perimeter",
+    10.4,
+    -23.3,
+    3.2
+   ]
+  ],
+  "s": 1.0
+ },
+ "cond_colunata": {
+  "tempo": "52s",
+  "g": 0.29,
+  "cor": "#8a674c",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [],
+  "s": 0.1
+ },
+ "cond_salao_laje": {
+  "tempo": "5m 24s",
+  "g": 3.07,
+  "cor": "#bdb8ae",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [
+   [
+    25.6,
+    "Bridge infill",
+    1.2,
+    9.2,
+    9.2
+   ],
+   [
+    25.5,
+    "Bridge infill",
+    1.2,
+    9.2,
+    -3.6
+   ],
+   [
+    25.4,
+    "Bridge infill",
+    1.2,
+    9.3,
+    8.7
+   ],
+   [
+    25.4,
+    "Bridge infill",
+    1.2,
+    9.3,
+    8.3
+   ],
+   [
+    25.4,
+    "Bridge infill",
+    1.2,
+    9.3,
+    7.8
+   ],
+   [
+    25.4,
+    "Bridge infill",
+    1.2,
+    9.3,
+    7.3
+   ]
+  ],
+  "s": 0.4
+ },
+ "cond_solar": {
+  "tempo": "1m 28s",
+  "g": 0.47,
+  "cor": "#4b5054",
+  "camada": "0.2",
+  "aviso": [
+   "print warning: Detected print stability issues:",
+   "cond_solar.stl",
+   "Long bridging extrusions",
+   "Consider enabling supports."
+  ],
+  "ponte": [
+   [
+    27.1,
+    "Bridge infill",
+    0.6,
+    0.0,
+    1.4
+   ],
+   [
+    27.1,
+    "Bridge infill",
+    0.6,
+    0.0,
+    0.9
+   ],
+   [
+    27.1,
+    "Bridge infill",
+    0.6,
+    0.0,
+    0.5
+   ],
+   [
+    27.1,
+    "Bridge infill",
+    0.6,
+    0.0,
+    0.0
+   ],
+   [
+    27.1,
+    "Bridge infill",
+    0.6,
+    0.0,
+    -0.5
+   ],
+   [
+    27.1,
+    "Bridge infill",
+    0.6,
+    0.0,
+    -0.9
+   ]
+  ],
+  "s": 0.3
+ },
+ "cond_guarita": {
+  "tempo": "5m 3s",
+  "g": 0.63,
+  "cor": "#f2eee6",
+  "camada": "0.2",
+  "aviso": [
+   "print warning: Detected print stability issues:",
+   "cond_guarita.stl",
+   "Low bed adhesion",
+   "Consider enabling supports.",
+   "Also consider enabling brim."
+  ],
+  "ponte": [
+   [
+    7.1,
+    "Bridge infill",
+    9.8,
+    7.1,
+    -0.1
+   ],
+   [
+    7.1,
+    "Bridge infill",
+    9.8,
+    -7.1,
+    -0.1
+   ],
+   [
+    6.9,
+    "Bridge infill",
+    9.8,
+    6.6,
+    0.0
+   ],
+   [
+    6.9,
+    "Bridge infill",
+    9.8,
+    6.2,
+    0.0
+   ],
+   [
+    6.9,
+    "Bridge infill",
+    9.8,
+    5.7,
+    0.0
+   ],
+   [
+    6.9,
+    "Bridge infill",
+    9.8,
+    5.2,
+    0.0
+   ]
+  ],
+  "s": 0.5
+ },
+ "cond_marquise": {
+  "tempo": "4m 10s",
+  "g": 2.45,
+  "cor": "#8a674c",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [
+   [
+    25.7,
+    "Bridge infill",
+    1.6,
+    10.5,
+    0.0
+   ],
+   [
+    25.7,
+    "Bridge infill",
+    1.6,
+    9.9,
+    0.0
+   ],
+   [
+    25.7,
+    "Bridge infill",
+    1.6,
+    9.3,
+    0.0
+   ],
+   [
+    25.7,
+    "Bridge infill",
+    1.6,
+    8.6,
+    0.0
+   ],
+   [
+    25.7,
+    "Bridge infill",
+    1.6,
+    8.0,
+    0.0
+   ],
+   [
+    25.7,
+    "Bridge infill",
+    1.6,
+    7.3,
+    0.0
+   ]
+  ],
+  "s": 0.3
+ },
+ "cond_cancela": {
+  "tempo": "33s",
+  "g": 0.06,
+  "cor": "#f2eee6",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [],
+  "s": 0.1
+ },
+ "cond_escorregador": {
+  "tempo": "5m 54s",
+  "g": 0.78,
+  "cor": "#8a674c",
+  "camada": "0.2",
+  "aviso": [
+   "print warning: Detected print stability issues:",
+   "cond_escorregador.stl",
+   "Low bed adhesion",
+   "Consider enabling supports.",
+   "Also consider enabling brim."
+  ],
+  "ponte": [
+   [
+    4.3,
+    "Bridge infill",
+    9.2,
+    3.1,
+    -2.1
+   ],
+   [
+    4.3,
+    "Bridge infill",
+    9.2,
+    2.8,
+    2.1
+   ],
+   [
+    4.1,
+    "Bridge infill",
+    9.2,
+    2.9,
+    1.6
+   ],
+   [
+    4.1,
+    "Bridge infill",
+    9.2,
+    2.9,
+    1.1
+   ],
+   [
+    4.1,
+    "Bridge infill",
+    9.2,
+    2.9,
+    -1.1
+   ],
+   [
+    4.1,
+    "Bridge infill",
+    9.2,
+    2.9,
+    -1.6
+   ]
+  ],
+  "s": 0.4
+ },
+ "cond_balanco": {
+  "tempo": "1m 3s",
+  "g": 0.14,
+  "cor": "#8a674c",
+  "camada": "0.2",
+  "aviso": [],
+  "ponte": [],
+  "s": 0.2
+ },
+ "cond_guarda_sol": {
+  "tempo": "55s",
+  "g": 0.08,
+  "cor": "#f2eee6",
+  "camada": "0.2",
+  "aviso": [
+   "print warning: Detected print stability issues:",
+   "cond_guarda_sol.stl",
+   "Low bed adhesion",
+   "Consider enabling supports.",
+   "Also consider enabling brim."
+  ],
+  "ponte": [],
+  "s": 0.3
+ },
+ "cond_carro_branco": {
+  "tempo": "2m 28s",
+  "g": 0.41,
+  "cor": "#f2eee6",
+  "camada": "0.2",
+  "aviso": [
+   "print warning: Detected print stability issues:",
+   "cond_carro_branco.stl",
+   "Low bed adhesion",
+   "Consider enabling supports.",
+   "Also consider enabling brim."
+  ],
+  "ponte": [],
+  "s": 0.3
+ },
+ "cond_placa": {
+  "tempo": "26m 33s",
+  "g": 2.87,
+  "cor": "#f2eee6",
+  "camada": "0.1",
+  "aviso": [],
+  "ponte": [
+   [
+    18.4,
+    "Bridge infill",
+    1.4,
+    46.7,
+    -0.0
+   ],
+   [
+    18.4,
+    "Bridge infill",
+    1.4,
+    46.4,
+    0.0
+   ],
+   [
+    18.4,
+    "Bridge infill",
+    1.4,
+    46.0,
+    0.0
+   ],
+   [
+    18.4,
+    "Bridge infill",
+    1.4,
+    45.6,
+    0.0
+   ],
+   [
+    18.4,
+    "Bridge infill",
+    1.4,
+    45.3,
+    0.0
+   ],
+   [
+    18.4,
+    "Bridge infill",
+    1.4,
+    44.9,
+    0.0
+   ]
+  ],
+  "s": 1.6
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "itens": [],
+ "ferramentas": "Estilete com lâminas novas, base de corte, régua de metal, esquadro, rodo pequeno ou cartão rígido, borrifador, pinça, pincel macio, alicate de corte, broca de 2,5 mm e fita crepe.",
+ "impressao": {
+  "intro": "A pasta mesas_3mf traz as 17 mesas prontas, com as peças posicionadas e sem suporte. Escolha o bico no Bambu Studio e use “Abrir como projeto”. O aviso de que o arquivo não é da Bambu Lab é normal. Se camada, paredes ou enchimento não vierem junto, siga as páginas 6 e 7. PLA dá o melhor acabamento. Prefira PETG se a maquete for ficar em lugar quente.",
+  "b06": "Só as três bases. São peças grandes e sem detalhe fino, que o bico largo imprime mais rápido.",
+  "b04": "Todo o resto, menos as placas. Nas mesas 08, 10, 13 e 15, confira se a aba (brim) está ativa: elas têm peças pequenas, e o telhado da casa 2 sai em pé.",
+  "b02": "Letras com traços de cerca de 0,2 mm. Use filamento comum: os que levam madeira, fibra ou brilho entopem esse bico.",
+  "placas": "Os arquivos com o mesmo número e uma letra (a, b, c, d) são cores da mesma peça. Se usar os STL, abra todos juntos, como um objeto com várias partes, e dê uma cor a cada parte. Para entregar sem a marca Lumina Lab, deixe de fora os arquivos que terminam em “placa_marca_marrom”.",
+  "dica_t": "Teste os encaixes antes de imprimir tudo",
+  "dica": "As folgas foram calculadas no projeto e ainda não foram testadas em peça impressa. Para a torre, corte o corpo a 33 mm de altura no Bambu Studio e imprima só esse trecho: em menos de uma hora você confere a ranhura do vidro e as varandas. Para o condomínio, comece pelas mesas 14 e 15, também rápidas: o andar de cima das casas 1 e 5 deve descer sobre o miolo sem forçar. Se algo ficar justo, ajuste a “Compensação de contorno XY”. Os fundos de piscina da casa e da torre têm só 0,1 mm de folga e podem pedir uma lixada leve na borda."
+ }
+}

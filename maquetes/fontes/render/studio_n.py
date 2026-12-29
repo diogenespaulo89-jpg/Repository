@@ -219,7 +219,8 @@ lamp(az+math.radians(180), math.radians(42), 2.4, 1.0, 3.0*k, '#fffdf9')
 
 # ---------- camera ----------
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); S.collection.objects.link(co); S.camera = co
-d = direction(az, el); co.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+prumo = bool(cfg['camera'].get('prumo'))      # verticais paralelas: camera na horizontal, altura pelo deslocamento da lente
+d = direction(az, 0 if prumo else el); co.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
 cam.clip_end = size*60; cam.clip_start = size*.005
 fit = cfg['camera'].get('fit', 1.06); tgt = Vector(cfg['camera'].get('target', list(C)))
 box = cfg['camera'].get('box'); pts = np.array([[x, y, z] for x in (box[0], box[3]) for y in (box[1], box[4]) for z in (box[2], box[5])], float) if box else allP
@@ -233,8 +234,14 @@ else:
     cam.lens = cfg['camera'].get('lens', 70); cam.sensor_width = 36
     tx = 18/cam.lens; ty = tx/asp
     if asp < 1: ty = 18/cam.lens; tx = ty*asp
-    cx = cy = 0.; dist = size*2
-    for _ in range(40):
+    cx = cy = 0.; dist = size*2; sy0 = 0.
+    if prumo:
+        my = (q[:, 1].min()+q[:, 1].max())/2      # altura contada a partir do meio do assunto
+        for _ in range(80):
+            cy = my+dist*math.tan(el); zz = dist-q[:, 2]; X = (q[:, 0]-cx)/zz; Y = (q[:, 1]-cy)/zz
+            cx += (X.min()+X.max())/2*dist*.8; s = max((X.max()-X.min())/2/tx, (Y.max()-Y.min())/2/ty)*fit; dist *= (s-1)*.8+1
+        sy0 = (Y.min()+Y.max())/2*cam.lens/36
+    for _ in range(0 if prumo else 40):
         zz = dist-q[:, 2]; X = (q[:, 0]-cx)/zz; Y = (q[:, 1]-cy)/zz
         cx += (X.min()+X.max())/2*dist*.8; cy += (Y.min()+Y.max())/2*dist*.8
         s = max((X.max()-X.min())/2/tx, (Y.max()-Y.min())/2/ty)*fit; dist *= (s-1)*.8+1
@@ -245,6 +252,7 @@ else:
         cam.dof.focus_distance = (co.location-fp).dot(d)
 sh = cfg['camera'].get('shift'); 
 if sh: cam.shift_x, cam.shift_y = sh
+if prumo: cam.shift_y += sy0
 bpy.context.view_layer.update()
 
 # ---------- pontos para as chamadas do desenho ----------

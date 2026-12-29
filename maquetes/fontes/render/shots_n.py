@@ -47,6 +47,15 @@ S.update(
 S.update(
  capa_guia=dict(m=None,cam=dict(angle=[-14,20],lens=85,fit=1.10,shift=[0,.03]),arrange=[[-385,-165,[-112,-70,0],16],[165,385,[128,-104,0],2],[-75,75,[62,110,0],-6]],res=[1588,1560]),
 )
+# fotos da torre com a camera no prumo (verticais paralelas)
+TP=[-40,-20,62,40,10,150]
+S.update(
+ torre=dict(m='torre',cam=dict(angle=[-28,11],lens=100,fit=1.12,box=T,shift=[-.20,.0],prumo=1),res=W),
+ trio_torre=dict(m='torre',cam=dict(angle=[-28,12],lens=100,fit=1.10,box=T,prumo=1),res=[1500,1250]),
+ torre_perto=dict(m='torre',cam=dict(angle=[-20,1.5],lens=260,fit=1.05,box=TP,shift=[-.0523,0],prumo=1),res=[1400,1350]),
+ contato=dict(m='torre',cam=dict(angle=[-26,11],lens=100,fit=1.13,box=T,shift=[0,.012],prumo=1),res=[960,1350]),
+)
+for k,sh in(('capa',[0,.055]),('capa_guia',[0,.03])): S[k]={**S[k],'cam':{**S[k]['cam'],'prumo':1,'shift':sh}}
 if __name__=='__main__':
     pasta,esc,am=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]); os.makedirs(pasta,exist_ok=True)
     for n in sys.argv[4:]:

@@ -495,8 +495,8 @@
   "s": 0.5
  },
  "torre_embasamento": {
-  "tempo": "1h 16m 47s",
-  "g": 55.0,
+  "tempo": "1h 16m 53s",
+  "g": 55.02,
   "cor": "#f2eee6",
   "camada": "0.2",
   "aviso": [],
@@ -544,7 +544,7 @@
     2.3
    ]
   ],
-  "s": 8.0
+  "s": 6.6
  },
  "torre_piscina": {
   "tempo": "1m 28s",
@@ -556,8 +556,8 @@
   "s": 0.5
  },
  "torre_corpo": {
-  "tempo": "4h 38m 19s",
-  "g": 163.85,
+  "tempo": "4h 35m 0s",
+  "g": 163.8,
   "cor": "#f2eee6",
   "camada": "0.2",
   "aviso": [
@@ -610,7 +610,7 @@
     -0.8
    ]
   ],
-  "s": 28.0
+  "s": 14.0
  },
  "torre_filete": {
   "tempo": "4m 40s",

@@ -23,12 +23,17 @@ modelo é multiplicado pela probabilidade que ele tinha dado ao resultado **ante
 
 ## 2. Montagem dos 5 jogos
 
-As dezenas são ordenadas pela probabilidade estimada e distribuídas em 5 jogos sem repetição,
-com no máximo uma dezena até 12 por jogo.
+Há dois conjuntos, ambos com no máximo uma dezena até 12 por jogo:
 
-- **Sem repetir dezenas:** a chance de ao menos uma quadra é 1 em 459. Usar as 5 combinações mais
-  prováveis, que repetem dezenas, elevaria a estimativa de sena de 1 em 9,2 para 1 em 8,5 milhões
-  (só se o modelo estiver certo), mas cairia para cerca de 1 em 700 a chance de ao menos uma quadra.
+| Conjunto | Como monta | Sena, se o modelo estiver certo | Ao menos uma quadra |
+|---|---|---|---|
+| Sem repetir (`jogosOtimizados`) | distribui as dezenas mais prováveis em 5 jogos sem repetição | 1 em 9,23 milhões | 1 em 459 |
+| Concentrado (`jogosConcentrados`) | as 5 combinações mais prováveis, que repetem dezenas | 1 em 8,47 milhões | 1 em 770 |
+
+- Num sorteio justo, os dois têm a mesma chance de sena: 1 em 10,01 milhões. O concentrado troca uma perda
+  certa na chance de quadra por um ganho em sena que depende de o vício ser real.
+- No concurso 3100, o concentrado usa só 8 dezenas, e 10, 27, 37 e 53 estão nos cinco jogos. Uma busca
+  exaustiva nas 50.063.860 combinações confirmou que são as 5 mais prováveis com esse limite.
 - **Dezenas até 12:** não muda a chance de acerto; reduz a divisão do prêmio. Em 1.769 concursos até
   2016, houve ganhador em 16,5% quando não saiu nenhuma dezena até 12 e em 24,7% quando saíram duas
   (z = 3,35). O corte em 31, usado antes, não teve efeito significativo (z = 1,19).
@@ -54,14 +59,15 @@ otimista, porque a família "vício" foi escolhida depois de ver o desvio nas fr
 - Um vício de 10% está descartado: em 40 simulações com ele, a evidência mínima passou de 20.000 para 1.
   Um vício de 5% não: ele produziria a evidência observada em cerca de metade dos casos.
 
-**Ganho estimado na sena com os 5 jogos:** de 1 em 10,01 milhões para 1 em 9,23 milhões (+8%),
+**Ganho estimado na sena com os 5 jogos sem repetir:** de 1 em 10,01 milhões para 1 em 9,23 milhões (+8%),
 partindo de 50% de crença em vício. Partindo de 10%, +4%; de 1%, +0,6%.
 
 Backtest, do concurso 501 ao 3099, cada um projetado só com os anteriores (12.995 jogos):
 
 | Estratégia | Acertos/jogo | z | Quadras | Quinas | Senas |
 |---|---|---|---|---|---|
-| **Bayesiano** | 0,6100 | 2,18 | 3 | 0 | 0 |
+| **Sem repetir** | 0,6100 | 2,18 | 3 | 0 | 0 |
+| **Concentrado** | 0,6115 | 0,92 | 8 | 0 | 0 |
 | Índice v1 | 0,6029 | 0,64 | 4 | 0 | 0 |
 | Mais frequentes | 0,6109 | 2,38 | 8 | 0 | 0 |
 | Menos frequentes | 0,5890 | −2,39 | 5 | 0 | 0 |
@@ -69,8 +75,9 @@ Backtest, do concurso 501 ao 3099, cada um projetado só com os anteriores (12.9
 | Aleatória | 0,6019 | 0,42 | 5 | 0 | 0 |
 | Teórico ao acaso | 0,6000 | | 5,6 | 0,1 | 0,0 |
 
-O bayesiano ficou 1,7% acima do acaso em acertos, mas com menos quadras que o esperado. A diferença
-para o índice v1 está dentro do ruído. **Não há melhora comprovada na chance de ganhar.**
+O conjunto sem repetir ficou 1,7% acima do acaso em acertos, mas com menos quadras que o esperado. O
+concentrado ficou 1,9% acima, com variação maior porque os jogos acertam e erram juntos: z = 0,92.
+As 8 quadras dele vieram de 6 concursos (ao acaso, cerca de 3,4), também compatível com sorte. As diferenças para o índice v1 estão dentro do ruído. **Não há melhora comprovada na chance de ganhar.**
 
 ## 4. O que de fato aumenta a chance
 
@@ -87,7 +94,7 @@ Cobrir mais combinações. O custo por chance é sempre o mesmo: R$ 6 por combin
 ## 5. Índice v1 (`src/mega.js`)
 
 Mantido só como comparação: 40% frequência total, 30% frequência em 50 concursos e 30% atraso, com
-pesos fixados sem base nos dados e filtros de forma. `dados/projecao.json` guarda os jogos dos dois.
+pesos fixados sem base nos dados e filtros de forma. `dados/projecao.json` guarda os três conjuntos.
 
 ## 6. Dados
 
@@ -102,5 +109,5 @@ Falta a conferência um a um dos concursos posteriores a 2016 com a planilha ofi
 ## 7. Limitações
 
 - O teste que vale é o futuro: cada concurso novo atualiza a evidência com os modelos já fixados.
-- O gerador é determinístico: todos os visitantes do site receberiam os mesmos 5 jogos e, se
+- Os geradores são determinísticos: todos os visitantes do site receberiam os mesmos 5 jogos e, se
   ganhassem, dividiriam o prêmio. Falta variar por visitante.

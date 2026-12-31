@@ -191,20 +191,24 @@ export function backtest(sorteios, estrategia, inicio = 500) {
   const distribuicao = new Array(7).fill(0);
   let acertos = 0;
   let concursos = 0;
+  let variancia = 0;
   sorteios.forEach((s, t) => {
     if (t >= inicio) {
       concursos++;
+      const vezes = new Array(N + 1).fill(0); // em quantos jogos cada dezena aparece
       for (const jogo of estrategia(e, t)) {
+        for (const d of jogo) vezes[d]++;
         const h = jogo.filter((d) => s.includes(d)).length;
         distribuicao[h]++;
         acertos += h;
       }
+      // Variância dos acertos num sorteio sem reposição; vale com ou sem dezenas repetidas.
+      const dispersao = vezes.reduce((a, v) => a + v * v, 0) - soma(vezes) ** 2 / N;
+      variancia += ((P * (1 - P) * N) / (N - 1)) * dispersao;
     }
     e.adicionar(s);
   });
-  // 5 jogos disjuntos = 30 dezenas: acertos por concurso ~ hipergeométrica(60, 30, 6).
-  const variancia = 6 * 0.5 * 0.5 * (54 / 59);
-  const z = concursos ? (acertos - 3 * concursos) / Math.sqrt(concursos * variancia) : 0;
+  const z = variancia ? (acertos - 3 * concursos) / Math.sqrt(variancia) : 0;
   return { concursos, jogos: concursos * 5, mediaPorJogo: acertos / (concursos * 5), z, p: pBilateral(z), distribuicao };
 }
 

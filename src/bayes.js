@@ -96,10 +96,11 @@ export class Previsor {
 
   /** Pesos a posteriori dos modelos (somam 1). */
   pesos() {
+    if (this.cachePesos) return this.cachePesos;
     const m = Math.max(...this.logPeso);
     const w = this.logPeso.map((l) => Math.exp(l - m));
     const s = w.reduce((a, b) => a + b, 0);
-    return w.map((x) => x / s);
+    return (this.cachePesos = w.map((x) => x / s));
   }
 
   /** Quantas vezes o jogo é mais provável que num sorteio justo (1 = igual). */
@@ -148,7 +149,7 @@ export class Previsor {
       for (const d of dezenas) m.f[d - 1]++;
     }
     for (const d of dezenas) this.ultimo[d - 1] = this.n;
-    this.cache = null;
+    this.cache = this.cachePesos = null;
   }
 
   /** log da evidência da mistura inteira contra o sorteio justo. */
@@ -168,22 +169,52 @@ export class Previsor {
 // prêmio, sem custo na chance de acerto (medição em docs/METODOLOGIA.md).
 const baixa = (d) => d <= 12;
 
+function validar(quantidade) {
+  if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 5)
+    throw new RangeError('quantidade deve ser um inteiro de 1 a 5');
+}
+
+/** Dezenas da mais para a menos provável segundo o modelo. */
+const ordenar = (previsor) =>
+  previsor
+    .probabilidades()
+    .map((p, i) => ({ d: i + 1, p }))
+    .sort((a, b) => b.p - a.p || a.d - b.d)
+    .map((x) => x.d);
+
 /**
  * Jogos sem dezenas repetidas entre si, com as dezenas mais prováveis segundo o modelo.
  * Determinístico: o mesmo histórico gera sempre os mesmos jogos.
  */
 export function jogosOtimizados(previsor, quantidade = 5) {
-  if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 5)
-    throw new RangeError('quantidade deve ser um inteiro de 1 a 5');
+  validar(quantidade);
   const jogos = Array.from({ length: quantidade }, () => []);
-  previsor
-    .probabilidades()
-    .map((p, i) => ({ d: i + 1, p }))
-    .sort((a, b) => b.p - a.p || a.d - b.d)
-    // Juntar as mais prováveis no mesmo jogo maximiza a soma das chances de sena.
-    .forEach(({ d }) => jogos.find((j) => j.length < K && !(baixa(d) && j.some(baixa)))?.push(d));
+  // Juntar as mais prováveis no mesmo jogo maximiza a soma das chances de sena.
+  for (const d of ordenar(previsor))
+    jogos.find((j) => j.length < K && !(baixa(d) && j.some(baixa)))?.push(d);
   return jogos.map((j) => {
     const dezenas = j.sort((a, b) => a - b);
     return { dezenas, razao: previsor.razao(dezenas) };
   });
+}
+
+const combinar = (v, k) =>
+  k === 0 ? [[]] : v.flatMap((x, i) => combinar(v.slice(i + 1), k - 1).map((c) => [x, ...c]));
+
+/**
+ * As combinações mais prováveis segundo o modelo, mesmo repetindo dezenas entre si.
+ * Maximiza a chance estimada de sena, mas reduz a de sair ao menos uma quadra.
+ */
+export function jogosConcentrados(previsor, quantidade = 5) {
+  validar(quantidade);
+  const ordem = ordenar(previsor);
+  // Fora deste grupo, toda dezena teria ao menos `quantidade` substitutas mais prováveis.
+  const altas = ordem.filter((d) => !baixa(d)).slice(0, K + quantidade - 1);
+  const baixas = ordem.filter(baixa).slice(0, quantidade);
+  const quinas = combinar(altas, K - 1);
+  return [...combinar(altas, K), ...baixas.flatMap((b) => quinas.map((q) => [b, ...q]))]
+    .map((j) => ({ dezenas: j, razao: previsor.razao(j) }))
+    .sort((a, b) => b.razao - a.razao)
+    .slice(0, quantidade)
+    .map(({ dezenas, razao }) => ({ dezenas: dezenas.sort((a, b) => a - b), razao }));
 }

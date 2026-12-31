@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { criarRng } from '../src/mega.js';
-import { Previsor, jogosOtimizados } from '../src/bayes.js';
+import { backtest, criarRng } from '../src/mega.js';
+import { Previsor, jogosConcentrados, jogosOtimizados } from '../src/bayes.js';
 
 /** Sorteios com P(jogo) ∝ produto dos pesos (rejeição de dezenas repetidas). */
 const sortear = (n, pesos, semente) => {
@@ -68,4 +68,34 @@ test('jogos otimizados: disjuntos, no máximo uma dezena até 12, determinístic
     assert.deepEqual(jogos, jogosOtimizados(p));
   }
   assert.throws(() => jogosOtimizados(new Previsor(), 6), RangeError);
+});
+
+test('jogos concentrados: iguais à busca exaustiva nas 18 dezenas mais prováveis', () => {
+  for (let s = 0; s < 4; s++) {
+    const p = Previsor.de(sortear(800, VICIADO, 200 + s));
+    const pi = p.probabilidades();
+    const top = pi.map((_, i) => i + 1).sort((a, b) => pi[b - 1] - pi[a - 1]).slice(0, 18);
+    const todos = [];
+    const buscar = (i, jogo) => {
+      if (jogo.length === 6) {
+        if (jogo.filter((d) => d <= 12).length <= 1) todos.push(p.razao(jogo));
+        return;
+      }
+      for (let k = i; k < top.length; k++) buscar(k + 1, [...jogo, top[k]]);
+    };
+    buscar(0, []);
+    todos.sort((a, b) => b - a);
+    const jogos = jogosConcentrados(p);
+    jogos.forEach((j, i) => assert.ok(Math.abs(j.razao - todos[i]) < 1e-9));
+    assert.equal(new Set(jogos.map((j) => String(j.dezenas))).size, 5);
+  }
+});
+
+test('z do backtest continua correto quando os jogos repetem dezenas', () => {
+  const sorteios = sortear(3000, JUSTO, 9);
+  const jogo = [1, 2, 3, 4, 5, 6];
+  const acertos = sorteios.flat().filter((d) => d <= 6).length;
+  const esperado = (acertos - 0.6 * 3000) / Math.sqrt(3000 * 0.54 * (54 / 59));
+  const { z } = backtest(sorteios, () => Array(5).fill(jogo), 0);
+  assert.ok(Math.abs(z - esperado) < 1e-9);
 });

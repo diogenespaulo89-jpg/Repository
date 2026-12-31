@@ -7,11 +7,14 @@ if (sorteio.length !== 6 || new Set(sorteio).size !== 6 || sorteio.some((d) => !
   process.exit(1);
 }
 const p = JSON.parse(await readFile(new URL('../dados/projecao.json', import.meta.url), 'utf8'));
-let total = 0;
 console.log(`Concurso ${p.concursoAlvo}`);
-for (const { dezenas } of p.jogos) {
-  const certas = dezenas.filter((d) => sorteio.includes(d));
-  total += certas.length;
-  console.log(`  ${dezenas.join(' ')} -> ${certas.length} acerto(s) ${certas.join(' ')}`);
+for (const [metodo, jogos] of Object.entries(p.conjuntos)) {
+  let total = 0;
+  console.log(`\n${metodo}`);
+  for (const { dezenas } of jogos) {
+    const certas = dezenas.filter((d) => sorteio.includes(d));
+    total += certas.length;
+    console.log(`  ${dezenas.join(' ')} -> ${certas.length} acerto(s) ${certas.join(' ')}`);
+  }
+  console.log(`  Total: ${total} (esperado ao acaso: 3)`);
 }
-console.log(`Total: ${total} (esperado ao acaso: 3)`);

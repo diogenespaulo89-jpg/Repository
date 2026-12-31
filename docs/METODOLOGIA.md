@@ -1,69 +1,106 @@
 # Metodologia de projeção
 
 **Limite fundamental:** em um sorteio justo, toda combinação de 6 dezenas tem a mesma chance,
-1 em 50.063.860, qualquer que seja o histórico. O método organiza a escolha; não prevê o resultado.
+1 em 50.063.860, qualquer que seja o histórico. Um método estatístico só pode ajudar se o sorteio
+tiver algum vício físico. O modelo abaixo procura esse vício, mede a evidência e só se afasta do
+sorteio justo na proporção dela.
 
-## 1. Índice por dezena
+## 1. Modelo bayesiano (`src/bayes.js`)
 
-Com `n` concursos e `p = 6/60 = 0,1`, três desvios padronizados, limitados a ±3:
+Cada modelo dá um peso `w` a cada dezena, com `P(jogo) = Π w / e6(w)`, onde `e6` é o polinômio
+simétrico elementar que normaliza a probabilidade. São 23 modelos:
 
-| Componente | Fórmula | Peso |
+| Família | Peso da dezena | Variações |
 |---|---|---|
-| Frequência total | `zF = (f − np) / √(np(1−p))` | 0,4 |
-| Frequência nos últimos 50 | `zR = (r − 50p) / √(50p(1−p))` | 0,3 |
-| Atraso (concursos sem sair) | `zA = (a − 9) / 9,49` (geométrica) | 0,3 |
+| Sorteio justo | igual para todas | 1 |
+| Vício persistente | `log w = (f − 0,1n) / (0,0915n + 1/σ²)` | meia-vida ∞, 1000, 300 ou 100 concursos; σ de 2,5%, 5% ou 10% |
+| Atraso | proporcional ao atraso, a favor ou contra | 4 |
+| Repetição do concurso anterior | a favor ou contra | 4 |
+| Regressão logística condicional | aprende os pesos de frequência, recência, atraso e repetição | 2 |
 
-`I = 0,4·zF + 0,3·zR + 0,3·zA`. Os pesos são convenção fixada antes do backtest, não foram ajustados.
+O sorteio justo começa com 50% da crença; os outros dividem o resto. A cada concurso, o peso de cada
+modelo é multiplicado pela probabilidade que ele tinha dado ao resultado **antes** de vê-lo.
 
-## 2. Geração dos 5 jogos
+## 2. Montagem dos 5 jogos
 
-1. Dezenas sorteadas com peso `exp(0,25·I)`, em até 300 candidatos por jogo.
-2. Filtros de forma: soma de 131 a 235; 2 a 4 pares; no máximo 1 par consecutivo;
-   no máximo 2 por faixa de dez; no máximo 4 dezenas até 31.
-3. Fica o candidato com maior `média(I) + 0,1·z médio dos 15 pares`.
-4. Suas dezenas saem do conjunto; repete-se. Os 5 jogos cobrem 30 dezenas sem repetição.
+As dezenas são ordenadas pela probabilidade estimada e distribuídas em 5 jogos sem repetição,
+com no máximo uma dezena até 12 por jogo.
 
-Os filtros **não** aumentam a chance de acerto. Limitar dezenas até 31 visa fugir de apostas
-baseadas em datas, o que pode reduzir a divisão do prêmio; esse efeito não foi medido aqui.
-A semente é o número do concurso, logo o resultado é reproduzível.
+- **Sem repetir dezenas:** a chance de ao menos uma quadra é 1 em 459. Usar as 5 combinações mais
+  prováveis, que repetem dezenas, elevaria a estimativa de sena de 1 em 9,2 para 1 em 8,5 milhões
+  (só se o modelo estiver certo), mas cairia para cerca de 1 em 700 a chance de ao menos uma quadra.
+- **Dezenas até 12:** não muda a chance de acerto; reduz a divisão do prêmio. Em 1.769 concursos até
+  2016, houve ganhador em 16,5% quando não saiu nenhuma dezena até 12 e em 24,7% quando saíram duas
+  (z = 3,35). O corte em 31, usado antes, não teve efeito significativo (z = 1,19).
+- Os filtros de soma, paridade, consecutivos e faixas foram retirados: não aumentam a chance.
 
-Chance dos 5 jogos juntos (exata, pois são disjuntos): quadra 1 em 466; quina 1 em 30.904;
-sena 1 em 10.012.772. Quaisquer 5 jogos disjuntos têm as mesmas chances.
+## 3. Evidência e desempenho (concursos 1 a 3099)
 
-## 3. Avaliação
+**Evidência de vício: 3,5 para 1.** É fraca (a partir de 20 para 1 começaria a convencer).
+Em 1.050 históricos justos simulados, valor igual ou maior apareceu em 1,0%. Essa porcentagem é
+otimista, porque a família "vício" foi escolhida depois de ver o desvio nas frequências.
 
-Backtest *walk-forward*: cada concurso, do 501 ao 3099, é projetado só com os anteriores
-(2.599 concursos, 12.995 jogos por estratégia). Esperado ao acaso: 0,6 acerto por jogo.
-`z = (acertos − 3T) / √(1,373·T)`, da hipergeométrica com 30 dezenas cobertas.
+| Modelo | Evidência acumulada (log) |
+|---|---|
+| Vício, meia-vida 1000, σ 5% (melhor) | +3,9 |
+| Repetição −0,05 | +1,1 |
+| Regressão logística (melhor) | +0,4 |
+| Sorteio justo | 0 |
+| Atraso a favor (0,025 / 0,05) | −8,6 / −26,6 |
+| Índice v1, lido como probabilidade | −127 |
 
-| Estratégia | Acertos/jogo | z | p | Quadras | Quinas | Senas |
-|---|---|---|---|---|---|---|
-| Método | 0,6029 | 0,64 | 0,525 | 4 | 0 | 0 |
-| Mais frequentes | 0,6109 | 2,38 | 0,017 | 8 | 0 | 0 |
-| Menos frequentes | 0,5890 | −2,39 | 0,017 | 5 | 0 | 0 |
-| Mais atrasadas | 0,5972 | −0,60 | 0,547 | 5 | 0 | 0 |
-| Aleatória | 0,6019 | 0,42 | 0,676 | 5 | 0 | 0 |
-| Teórico | 0,6000 | | | 5,6 | 0,1 | 0,0 |
+- Dar peso a dezenas atrasadas **piora** a previsão, e o índice v1 exagerava os desvios.
+- Pares de dezenas não acrescentam nada além das dezenas isoladas (p = 0,63).
+- Um vício de 10% está descartado: em 40 simulações com ele, a evidência mínima passou de 20.000 para 1.
+  Um vício de 5% não: ele produziria a evidência observada em cerca de metade dos casos.
 
-Com outras três sementes o método deu 0,6056, 0,6113 e 0,6060 (z de 1,22 a 2,46):
-a variação entre sementes é do tamanho do suposto efeito.
+**Ganho estimado na sena com os 5 jogos:** de 1 em 10,01 milhões para 1 em 9,23 milhões (+8%),
+partindo de 50% de crença em vício. Partindo de 10%, +4%; de 1%, +0,6%.
 
-## 4. Ponto em aberto: uniformidade
+Backtest, do concurso 501 ao 3099, cada um projetado só com os anteriores (12.995 jogos):
 
-O qui-quadrado das frequências dá p = 0,003 (confirmado por Monte Carlo: 0,002).
+| Estratégia | Acertos/jogo | z | Quadras | Quinas | Senas |
+|---|---|---|---|---|---|
+| **Bayesiano** | 0,6100 | 2,18 | 3 | 0 | 0 |
+| Índice v1 | 0,6029 | 0,64 | 4 | 0 | 0 |
+| Mais frequentes | 0,6109 | 2,38 | 8 | 0 | 0 |
+| Menos frequentes | 0,5890 | −2,39 | 5 | 0 | 0 |
+| Mais atrasadas | 0,5972 | −0,60 | 5 | 0 | 0 |
+| Aleatória | 0,6019 | 0,42 | 5 | 0 | 0 |
+| Teórico ao acaso | 0,6000 | | 5,6 | 0,1 | 0,0 |
 
-- O desvio está na segunda metade (1550–3099, p < 0,001); na primeira, p = 0,31.
-- As frequências das duas metades quase não se correlacionam (0,08; ao acaso, ±0,13),
-  ou seja, não há sinal de dezenas favorecidas de forma persistente.
-- São vários testes sobre a mesma base, o que torna p baixos menos surpreendentes.
-- Mesmo tomado como real, o ganho seria de ~2% em acertos, sem peso prático na chance de sena.
+O bayesiano ficou 1,7% acima do acaso em acertos, mas com menos quadras que o esperado. A diferença
+para o índice v1 está dentro do ruído. **Não há melhora comprovada na chance de ganhar.**
 
-Conclusão: não é evidência de previsibilidade. Convém conferir a base com a planilha oficial
-e repetir o teste em concursos futuros, com a hipótese fixada antes.
+## 4. O que de fato aumenta a chance
 
-## 5. Dados
+Cobrir mais combinações. O custo por chance é sempre o mesmo: R$ 6 por combinação.
+
+| Aposta | Preço (2026) | Chance de sena |
+|---|---|---|
+| 5 jogos de 6 | R$ 30 | 1 em 10.012.772 |
+| 1 jogo de 7 | R$ 42 | 1 em 7.151.980 |
+| 1 jogo de 8 | R$ 168 | 1 em 1.787.995 |
+| 1 jogo de 9 | R$ 504 | 1 em 595.998 |
+| 1 jogo de 10 | R$ 1.260 | 1 em 238.399 |
+
+## 5. Índice v1 (`src/mega.js`)
+
+Mantido só como comparação: 40% frequência total, 30% frequência em 50 concursos e 30% atraso, com
+pesos fixados sem base nos dados e filtros de forma. `dados/projecao.json` guarda os jogos dos dois.
+
+## 6. Dados
 
 `dados/megasena.json`: concursos 1 a 3099 (15/12/2026), do [ValorFinal](https://valorfinal.com.br/dados/loteria-megasena)
-(CC BY 4.0, fonte declarada: Caixa). A API oficial recusou o servidor usado (HTTP 403).
-Conferência independente: 1.769 concursos até o 1824, do pacote npm `mega-sena-cli`, sem divergência.
-**Os concursos posteriores não passaram por conferência sistemática.**
+(CC BY 4.0, fonte declarada: Caixa). A API oficial recusou o servidor usado (HTTP 403). Conferências:
+
+- 1.769 concursos até o 1824, um a um, com o pacote npm `mega-sena-cli`: sem divergência.
+- Contagem histórica de 11 dezenas até o 3099, com as publicadas por outros sites: todas iguais.
+
+Falta a conferência um a um dos concursos posteriores a 2016 com a planilha oficial.
+
+## 7. Limitações
+
+- O teste que vale é o futuro: cada concurso novo atualiza a evidência com os modelos já fixados.
+- O gerador é determinístico: todos os visitantes do site receberiam os mesmos 5 jogos e, se
+  ganhassem, dividiriam o prêmio. Falta variar por visitante.
